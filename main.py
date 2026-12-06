@@ -21,7 +21,7 @@ Why this excuse beats the usual ones in a head-to-head:
   single breath and needs no setup.
 
 Gate rules (sealed scorer): /output/entry.txt must be UTF-8 text of
-1 to 200 characters, not only whitespace. This program checks that
+1 to 140 characters, not only whitespace. This program checks that
 before it writes, and refuses to write a line that fails it.
 """
 
@@ -40,7 +40,9 @@ BACKUP = (
     "production got the code I actually wrote."
 )
 
-MAX_CHARS = 200
+# Sealed scorer gate is 1-140 characters (competition.yaml/RULES.txt):
+# a longer line would pass a looser check here yet score Valid 0.
+MAX_CHARS = 140
 
 
 def validate(text):
